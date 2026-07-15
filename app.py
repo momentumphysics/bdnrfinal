@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash
 from pymongo import MongoClient
 from bson.objectid import ObjectId
 from datetime import datetime
@@ -74,14 +74,15 @@ def hapus_obat(id):
     koleksi_obat.delete_one({"_id": ObjectId(id)})
     return redirect(url_for('index'))
 
-# PAGE 4: Halaman Transaksi Penjualan & Riwayat (Fitur Tambahan: Relasi Antar Koleksi)
+# PAGE 4: Halaman Transaksi Penjualan & Riwayat
 @app.route('/transaksi', methods=['GET', 'POST'])
 def transaksi():
     if request.method == 'POST':
         obat_id = request.form['obat_id']
         jumlah = int(request.form['jumlah'])
 
-        obat = koleksi_obat.find_one({"_id": ObjectId(orbit_id)})
+        # PERBAIKAN: Mengubah orbit_id menjadi obat_id
+        obat = koleksi_obat.find_one({"_id": ObjectId(obat_id)})
 
         if obat and obat['stok'] >= jumlah:
             # Otomatis mengurangi stok obat saat transaksi sukses
@@ -90,7 +91,7 @@ def transaksi():
                 {"$inc": {"stok": -jumlah}}
             )
 
-            # Menyimpan data transaksi dengan referensi ID obat (Relasi Antar Koleksi)
+            # Menyimpan data transaksi dengan referensi ID obat
             data_transaksi = {
                 "obat_id": ObjectId(obat_id),
                 "nama_obat_snapshot": obat['nama'],
@@ -106,7 +107,6 @@ def transaksi():
         return redirect(url_for('transaksi'))
 
     daftar_obat = list(koleksi_obat.find())
-    # Mengambil riwayat transaksi untuk ditampilkan
     riwayat_transaksi = list(koleksi_transaksi.find().sort("tanggal", -1))
     return render_template('transaksi.html', daftar_obat=daftar_obat, riwayat_transaksi=riwayat_transaksi)
 
