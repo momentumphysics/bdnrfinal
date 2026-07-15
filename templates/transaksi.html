@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-3">Input Transaksi</h3>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Pilih Obat</label>
+                    <select name="obat_id" class="form-control" required>
+                        {% for obat in daftar_obat %}
+                            <option value="{{ obat._id }}">{{ obat.nama }} (Stok: {{ obat.stok }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Jumlah Beli</label>
+                    <input type="number" name="jumlah" class="form-control" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Proses Penjualan</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm p-4 bg-white">
+            <h3 class="mb-3">Riwayat Transaksi Penjualan</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Nama Obat</th>
+                        <th>Jumlah</th>
+                        <th>Total Harga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for tx in riwayat_transaksi %}
+                    <tr>
+                        <td>{{ tx.tanggal.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ tx.nama_obat_snapshot }}</td>
+                        <td>{{ tx.jumlah }}</td>
+                        <td>Rp {{ tx.total_harga }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

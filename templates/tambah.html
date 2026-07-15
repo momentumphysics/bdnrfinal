@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-3">Tambah Obat Baru</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Nama Obat</label>
+                    <input type="text" name="nama" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kategori</label>
+                    <select name="kategori" class="form-control" required>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Sirup">Sirup</option>
+                        <option value="Kapsul">Kapsul</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Stok Awal</label>
+                    <input type="number" name="stok" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Harga (Rp)</label>
+                    <input type="number" name="harga" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

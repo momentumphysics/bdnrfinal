@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h3 class="mb-3">Edit Data Obat</h3>
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Nama Obat</label>
+                    <input type="text" name="nama" class="form-control" value="{{ obat.nama }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kategori</label>
+                    <select name="kategori" class="form-control" required>
+                        <option value="Tablet" {% if obat.kategori == 'Tablet' %}selected{% endif %}>Tablet</option>
+                        <option value="Sirup" {% if obat.kategori == 'Sirup' %}selected{% endif %}>Sirup</option>
+                        <option value="Kapsul" {% if obat.kategori == 'Kapsul' %}selected{% endif %}>Kapsul</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Stok</label>
+                    <input type="number" name="stok" class="form-control" value="{{ obat.stok }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Harga (Rp)</label>
+                    <input type="number" name="harga" class="form-control" value="{{ obat.harga }}" required>
+                </div>
+                <button type="submit" class="btn btn-warning w-100">Perbarui Data</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
